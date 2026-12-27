@@ -1,17 +1,18 @@
 # Программа Fitlife
 # Шаг 1: Задаем переменные
-title_scenery_line_up = "=" * 40 + "\n"
-title_scenery_line_down = "\n" + "=" * 40
-water_per_ml = 30
-water_per_l = 1000
-center_scenery_line = "=" * 40 + "\n"
-footr_scenery_line_up = "\n" + "=" * 40 + "\n"
-footr_scenery_line_down = "\n" + "=" * 40
+MAGIC_NUMBER = 40
+TITLE_SCENERY_LINE_UP = "=" * MAGIC_NUMBER + "\n"
+TITLE_SCENERY_LINE_DOWN = "\n" + "=" * MAGIC_NUMBER
+WATER_PER_ML = 30
+WATER_PER_L = 1000
+CENTER_SCENERY_LINE = "=" * MAGIC_NUMBER + "\n"
+FOOTR_SCENERY_LINE_UP = "\n" + "=" * MAGIC_NUMBER + "\n"
+FOOTR_SCENERY_LINE_DOWN = "\n" + "=" * MAGIC_NUMBER
 
 # Шаг 2: Выводим приветствие
-print(title_scenery_line_up)
+print(TITLE_SCENERY_LINE_UP)
 print("         Приветствую в Fitlife")
-print(title_scenery_line_down)
+print(TITLE_SCENERY_LINE_DOWN)
 
 # Шаг 3: Спрашиваем имя
 user_name = input("Как вас зовут? ")
@@ -20,8 +21,7 @@ user_name = input("Как вас зовут? ")
 while True:
     try:
         user_age = int(input("Сколько вам лет? "))
-        if user_age != int:
-            break
+        break
     except ValueError:
         print("---Это не число. Попробуйте снова.---")
 
@@ -29,8 +29,7 @@ while True:
 while True:
     try:
         user_wieght = float(input("Какой у вас вес? "))
-        if user_wieght != float:
-            break
+        break
     except ValueError:
         print("---Пишите цифрами, исп. точку 55.5, а не запятую: 55,5---")
 
@@ -38,8 +37,7 @@ while True:
 while True:
     try:
         user_hight = float(input("Какой у вас рост? "))
-        if user_hight != float:
-            break
+        break
     except ValueError:
         print("---Пишите цифрами, исп. точку 1.8, а не запятую: 1,8---")
 
@@ -48,14 +46,14 @@ while True:
 user_bmi = round(user_wieght / (user_hight ** 2), 1)
 
 # Шаг 8: Вычесляем рекомендуемую норму воды
-water_ml = user_wieght * water_per_ml
-water_l = round(water_ml / water_per_l, 1)
+water_ml = user_wieght * WATER_PER_ML
+water_l = round(water_ml / WATER_PER_L, 1)
 
 # Шаг 9: Выводим итоговый результат
-print(center_scenery_line)
+print(CENTER_SCENERY_LINE)
 print(f"Отчет для пользователя: {user_name} ({user_age} г.)")
 print(f"Твой Индекс Массы Тела: {user_bmi}")
 print(f"Рекомендуемая норма воды: {water_l} л. в день")
-print(footr_scenery_line_up)
+print(FOOTR_SCENERY_LINE_UP)
 print("     Расчет окончен. Будьте здоровы!")
-print(footr_scenery_line_down)
+print(FOOTR_SCENERY_LINE_DOWN)
